@@ -1,0 +1,19 @@
+@model List<NearCafeFinder.Models.Cafe>
+@{ ViewData["Title"] = "Admin dashboard"; }
+<h1>Admin dashboard</h1>
+<div class="row mb-4">
+    <div class="col-md-4"><div class="card p-3"><strong>Users</strong><h2>@ViewBag.UserCount</h2></div></div>
+    <div class="col-md-4"><div class="card p-3"><strong>Cafes</strong><h2>@ViewBag.CafeCount</h2></div></div>
+    <div class="col-md-4"><div class="card p-3"><strong>Reviews</strong><h2>@ViewBag.ReviewCount</h2></div></div>
+</div>
+<h2>Listings</h2>
+@foreach (var cafe in Model) {
+    <div class="card mb-2 p-3 d-flex flex-row justify-content-between align-items-center">
+        <div><strong>@cafe.Name</strong><br /><span class="text-muted">@cafe.Address · Owner: @cafe.Owner?.Name</span></div>
+        <div>
+            <span class="badge bg-secondary me-2">@cafe.Status</span>
+            <form asp-action="SetStatus" method="post" class="d-inline"><input type="hidden" name="id" value="@cafe.Id" /><input type="hidden" name="status" value="Approved" /><button class="btn btn-sm btn-success">Approve</button></form>
+            <form asp-action="SetStatus" method="post" class="d-inline"><input type="hidden" name="id" value="@cafe.Id" /><input type="hidden" name="status" value="Rejected" /><button class="btn btn-sm btn-danger">Reject</button></form>
+        </div>
+    </div>
+}

@@ -1,0 +1,32 @@
+@model List<NearCafeFinder.Models.Cafe>
+@{ ViewData["Title"] = "Owner dashboard"; }
+<h1>Owner dashboard</h1>
+<div class="card p-3 mb-4">
+    <h2>Add cafe</h2>
+    @if (TempData["CafeError"] is string cafeError) { <div class="alert alert-danger" role="alert">@cafeError</div> }
+    <form asp-action="SaveCafe" method="post" class="row g-3">
+        <input type="hidden" name="Id" value="0" />
+        <div class="col-md-6"><input name="Name" class="form-control" placeholder="Cafe name" required /></div>
+        <div class="col-md-6"><input name="Address" class="form-control" placeholder="Full address, city and state" required /></div>
+        <div class="col-12"><small class="text-muted">We'll find the map location from the address. Include the city and state for better results.</small></div>
+        <div class="col-md-3"><input name="Phone" class="form-control" placeholder="Phone" /></div>
+        <div class="col-md-3"><input name="OpenTime" type="time" class="form-control" value="09:00" /></div>
+        <div class="col-md-3"><input name="CloseTime" type="time" class="form-control" value="21:00" /></div>
+        <div class="col-md-3"><label><input name="WiFi" type="checkbox" value="true" /> Wi-Fi</label></div>
+        <div class="col-md-3"><label><input name="Parking" type="checkbox" value="true" /> Parking</label></div>
+        <div class="col-12"><button class="btn btn-primary">Submit for approval</button></div>
+    </form>
+</div>
+@foreach (var cafe in Model) {
+    <div class="card mb-3 p-3">
+        <div class="d-flex justify-content-between"><h2>@cafe.Name</h2><span class="badge bg-info">@cafe.Status</span></div>
+        <p>@cafe.Address · @cafe.OpenTime - @cafe.CloseTime</p>
+        <h3>Menu</h3>
+        @foreach (var item in cafe.MenuItems) { <div>@item.Name — ₹@item.Price</div> }
+        <form asp-action="AddMenu" method="post" class="row g-2 mt-2"><input type="hidden" name="cafeId" value="@cafe.Id" />
+            <div class="col-md-5"><input name="name" class="form-control" placeholder="Menu item" required /></div>
+            <div class="col-md-3"><input name="price" type="number" step="0.01" class="form-control" placeholder="Price" required /></div>
+            <div class="col-md-3"><button class="btn btn-outline-primary">Add item</button></div>
+        </form>
+    </div>
+}
