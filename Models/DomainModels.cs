@@ -62,3 +62,11 @@ public class Review
     public string? Reply { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
+
+public class Favourite
+{
+    public int UserId { get; set; }
+    public AppUser? User { get; set; }
+    public int CafeId { get; set; }
+    public Cafe? Cafe { get; set; }
+}

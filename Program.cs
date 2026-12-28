@@ -32,6 +32,15 @@ public class Program
         {
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             db.Database.EnsureCreated();
+            db.Database.ExecuteSqlRaw("""
+                CREATE TABLE IF NOT EXISTS "Favourites" (
+                    "UserId" INTEGER NOT NULL,
+                    "CafeId" INTEGER NOT NULL,
+                    CONSTRAINT "PK_Favourites" PRIMARY KEY ("UserId", "CafeId"),
+                    CONSTRAINT "FK_Favourites_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE CASCADE,
+                    CONSTRAINT "FK_Favourites_Cafes_CafeId" FOREIGN KEY ("CafeId") REFERENCES "Cafes" ("Id") ON DELETE CASCADE
+                );
+                """);
             AppDbContext.Seed(db, builder.Configuration);
         }
 

@@ -6,6 +6,7 @@
     <div class="col-md-4"><div class="card p-3"><strong>Cafes</strong><h2>@ViewBag.CafeCount</h2></div></div>
     <div class="col-md-4"><div class="card p-3"><strong>Reviews</strong><h2>@ViewBag.ReviewCount</h2></div></div>
 </div>
+<p><strong>Pending approvals:</strong> @ViewBag.PendingCount</p>
 <h2>Listings</h2>
 @foreach (var cafe in Model) {
     <div class="card mb-2 p-3 d-flex flex-row justify-content-between align-items-center">
@@ -15,5 +16,33 @@
             <form asp-action="SetStatus" method="post" class="d-inline"><input type="hidden" name="id" value="@cafe.Id" /><input type="hidden" name="status" value="Approved" /><button class="btn btn-sm btn-success">Approve</button></form>
             <form asp-action="SetStatus" method="post" class="d-inline"><input type="hidden" name="id" value="@cafe.Id" /><input type="hidden" name="status" value="Rejected" /><button class="btn btn-sm btn-danger">Reject</button></form>
         </div>
+    </div>
+}
+
+<h2 class="mt-4">Users and owners</h2>
+@foreach (var user in (IEnumerable<NearCafeFinder.Models.AppUser>)ViewBag.Users)
+{
+    <div class="card mb-2 p-2 d-flex flex-row justify-content-between">
+        <div><strong>@user.Name</strong><br /><span class="text-muted">@user.Email</span></div>
+        <span class="badge bg-secondary align-self-center">@user.Role</span>
+        @if (user.Role != NearCafeFinder.Models.UserRole.Admin)
+        {
+            <form asp-action="RemoveUser" method="post" class="align-self-center">
+                <input type="hidden" name="id" value="@user.Id" />
+                <button class="btn btn-sm btn-outline-danger">Remove</button>
+            </form>
+        }
+    </div>
+}
+
+<h2 class="mt-4">Reviews</h2>
+@foreach (var review in (IEnumerable<NearCafeFinder.Models.Review>)ViewBag.Reviews)
+{
+    <div class="card mb-2 p-3 d-flex flex-row justify-content-between align-items-center">
+        <div><strong>@review.Cafe?.Name</strong> — @review.Rating ★<br /><span>@review.Comment</span></div>
+        <form asp-action="RemoveReview" method="post">
+            <input type="hidden" name="id" value="@review.Id" />
+            <button class="btn btn-sm btn-outline-danger">Remove abusive review</button>
+        </form>
     </div>
 }

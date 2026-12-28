@@ -10,6 +10,7 @@ public class AppDbContext : DbContext
     public DbSet<MenuItem> MenuItems => Set<MenuItem>();
     public DbSet<Photo> Photos => Set<Photo>();
     public DbSet<Review> Reviews => Set<Review>();
+    public DbSet<Favourite> Favourites => Set<Favourite>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -18,6 +19,11 @@ public class AppDbContext : DbContext
             .HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
         modelBuilder.Entity<Review>().HasOne(x => x.User).WithMany()
             .HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<Favourite>().HasKey(x => new { x.UserId, x.CafeId });
+        modelBuilder.Entity<Favourite>().HasOne(x => x.User).WithMany()
+            .HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<Favourite>().HasOne(x => x.Cafe).WithMany()
+            .HasForeignKey(x => x.CafeId).OnDelete(DeleteBehavior.Cascade);
     }
 
     public static string HashPassword(string password)

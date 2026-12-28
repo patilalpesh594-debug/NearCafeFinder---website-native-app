@@ -62,6 +62,13 @@
             </select></div>
             <div class="col-md-3 d-flex align-items-end"><label class="check"><input type="checkbox" name="wifi" value="true" checked="@ViewBag.Wifi" /> Wi-Fi</label></div>
             <div class="col-md-3 d-flex align-items-end"><label class="check"><input type="checkbox" name="parking" value="true" checked="@ViewBag.Parking" /> Parking</label></div>
+            <div class="col-md-3 d-flex align-items-end"><label class="check"><input type="checkbox" name="openNow" value="true" checked="@ViewBag.OpenNow" /> Open now</label></div>
+            <div class="col-md-3 d-flex align-items-end"><select name="maxDistance" class="form-select" aria-label="Maximum distance">
+                <option value="0" selected="@(ViewBag.MaxDistance == 0)">Any distance</option>
+                <option value="5" selected="@(ViewBag.MaxDistance == 5)">Within 5 km</option>
+                <option value="10" selected="@(ViewBag.MaxDistance == 10)">Within 10 km</option>
+                <option value="25" selected="@(ViewBag.MaxDistance == 25)">Within 25 km</option>
+            </select></div>
             <div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary w-100">Apply filters</button></div>
         </div>
     </form>

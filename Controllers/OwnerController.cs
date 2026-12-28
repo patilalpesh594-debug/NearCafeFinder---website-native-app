@@ -93,4 +93,17 @@ public class OwnerController : Controller
         await _db.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
+
+    [HttpPost]
+    public async Task<IActionResult> ReplyToReview(int reviewId, string reply)
+    {
+        if (!IsOwner) return RedirectToAction("Login", "Account");
+        var ownerId = HttpContext.Session.GetInt32("UserId");
+        var review = await _db.Reviews.Include(x => x.Cafe)
+            .FirstOrDefaultAsync(x => x.Id == reviewId && x.Cafe!.OwnerId == ownerId);
+        if (review == null) return NotFound();
+        review.Reply = reply?.Trim();
+        await _db.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
+    }
 }

@@ -41,6 +41,29 @@ public class AccountController : Controller
         return role == UserRole.Owner ? RedirectToAction("Index", "Owner") : RedirectToAction("Index", "Home");
     }
     public IActionResult Logout() { HttpContext.Session.Clear(); return RedirectToAction("Index", "Home"); }
+
+    [HttpGet]
+    public IActionResult ForgotPassword() => View();
+
+    [HttpPost]
+    public async Task<IActionResult> ForgotPassword(string email, string newPassword)
+    {
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(newPassword) || newPassword.Length < 6)
+        {
+            ViewBag.Error = "Enter your email and a new password of at least 6 characters.";
+            return View();
+        }
+        var user = await _db.Users.FirstOrDefaultAsync(x => x.Email == email.Trim().ToLower());
+        if (user == null)
+        {
+            ViewBag.Error = "No account uses that email.";
+            return View();
+        }
+        user.PasswordHash = AppDbContext.HashPassword(newPassword);
+        await _db.SaveChangesAsync();
+        ViewBag.Success = "Password updated. You can now log in.";
+        return View();
+    }
     private void SetSession(AppUser user)
     {
         HttpContext.Session.SetInt32("UserId", user.Id);
